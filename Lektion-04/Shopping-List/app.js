@@ -5,8 +5,14 @@
 const form = document.querySelector('form');
 const input = document.querySelector('#item-input');
 const groceryList = document.querySelector('.items')
+const clearButton = document.querySelector('#clear');
+const saveButton = document.querySelector('form > button');
 
-function initApp(){}
+let isInEditMode = false;
+
+function initApp(){
+    
+}
 
 function handleAddGrocery(e){
     e.preventDefault();
@@ -14,6 +20,16 @@ function handleAddGrocery(e){
     
     // if(grocery){}
     if(grocery.length > 0){
+
+        // Är vi i redigeringsläga?
+        if(isInEditMode){
+            const groceryToUpdate = groceryList.querySelector('.edit-mode');
+            groceryToUpdate.classList.remove('.edit-mode');
+            groceryToUpdate.remove();
+            isInEditMode = false;
+        }
+
+
         // Skapa ett li element
         const li = document.createElement('li');
         // Lägg till texten ifrån textrutan i li elementet
@@ -38,9 +54,42 @@ function handleAddGrocery(e){
         groceryList.appendChild(li);
         // Töm input elementet
         input.value = '';
+
+        saveButton.innerHTML = '<ion-icon name="add-circle-outline"></ion-icon> Lägg till';
+        saveButton.classList.remove('btn-edit');
+        saveButton.classList.add('btn');
+    }
+}
+
+function handleClearGroceryList(){
+    // groceryList.innerHTML = '';
+    while(groceryList.firstChild){
+        groceryList.removeChild(groceryList.firstChild);
+    }
+}
+
+function handleGroceryItem(e){
+    // console.log(e);
+    // console.log(e.target.parentElement);
+
+    if(e.target.parentElement.classList.contains('btn-delete')){
+        e.target.parentElement.parentElement.remove();
+    }else{
+        // Aktivera redigeringsläge på applikationen...
+        isInEditMode = true;
+        input.value = e.target.textContent
+        // Lägg till på aktuell li element en fejk klass.
+        e.target.classList.add('edit-mode');
+        // Ändra css klassen för knappen "Lägg till"
+        saveButton.classList.add('btn-edit');
+        // Ändra texten på knappen till "Uppdatera"
+        // och lägg till rätt ikon...
+        saveButton.innerHTML = '<ion-icon name="create-outline"></ion-icon> Uppdatera'
     }
 }
 
 // Koppla händelser till funktionalitet
-document.addEventListener('DOMContentLoaded', initApp)
-form.addEventListener('submit', handleAddGrocery)
+document.addEventListener('DOMContentLoaded', initApp);
+form.addEventListener('submit', handleAddGrocery);
+clearButton.addEventListener('click',handleClearGroceryList);
+groceryList.addEventListener('click', handleGroceryItem)
