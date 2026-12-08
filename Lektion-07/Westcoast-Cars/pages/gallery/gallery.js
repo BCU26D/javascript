@@ -14,21 +14,19 @@ const loadVehicles = () => {
 
 const displayVehicles = (vehicles) => {
   vehicles.map((vehicle) => {
-    // Vi ska skapa ett sk Card...
     const card = createCard();
-    //   Vi ska skapa textinformation om bilen
     const info = createSpan(
       `${vehicle.manufacturer} ${vehicle.model}`,
       'image-info',
     );
-    //   Skapa bilden
-    const image = createImage(vehicle.imageUrl, vehicle.model);
-    //   Lägg till bilden till vårt card
+    const image = createImage(vehicle.imageUrl, vehicle.model, vehicle.id);
     card.appendChild(image);
-    //   Lägg till info till vårt card
     card.appendChild(info);
-    //   Lägg till vårt nya card till vårt gallery
     gallery.appendChild(card);
+
+    const images = Array.from(document.querySelectorAll('.card img'));
+    // Skapa en klickhantering för varje bild
+    addImageNavigationClickHandler(images, '../vehicle/vehicle-details.html');
   });
 };
 
@@ -48,11 +46,28 @@ const createSpan = (text, className) => {
 };
 
 // Funktion för att lägga till en bild på bilen
-const createImage = (imageUrl, alt) => {
+const createImage = (imageUrl, alt, id) => {
   const image = document.createElement('img');
   image.setAttribute('src', imageUrl);
   image.setAttribute('alt', alt);
+  //   image.setAttribute('data-id', id);
+  image.setAttribute('id', id);
   return image;
+};
+
+// Lägg till en klickhändelse för varje bild...
+const addImageNavigationClickHandler = (images, url) => {
+  //   images.forEach((image) => {});
+  images.map((image) => {
+    //   Steg 1. Hämta ut id ifrån bilden
+    const id = image.getAttribute('id');
+    //   Lägg till en klickhändelse på bilden
+    image.addEventListener('click', () => {
+      // Navigera till en ny sida
+      location.href = `${url}?vehicleId=${id}`;
+      // vehicle-details.html?vehicleId=1
+    });
+  });
 };
 
 document.addEventListener('DOMContentLoaded', initApp);
