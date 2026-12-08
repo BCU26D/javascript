@@ -48,8 +48,6 @@ function handleAddGrocery(e) {
     }
 
     // Steg 1. Kolla om det finns några li element i listan
-    // if (groceryList.querySelector('li') !== null) {
-    // }
     if (groceryList.querySelector('li') !== null) {
       // Steg 2. Hämta in alla li element
       const groceries = Array.from(groceryList.querySelectorAll('li'));
