@@ -6,6 +6,8 @@ import {
   addImageNavigationClickHandler,
 } from '../../scripts/dom.js';
 
+import { listAllVehicles } from '../../data/vehicles.js';
+
 const gallery = document.querySelector('#vehicles-gallery');
 const main = document.querySelector('main');
 
@@ -16,13 +18,9 @@ const initApp = () => {
     'page-title center mt-3 center-text',
   );
 
+  // main.prepend(pageHeader);
   main.insertAdjacentElement('beforebegin', pageHeader);
-  loadVehicles();
-};
-
-const loadVehicles = () => {
-  const vehicleList = vehicles;
-  displayVehicles(vehicleList);
+  displayVehicles(listAllVehicles());
 };
 
 const displayVehicles = (vehicles) => {

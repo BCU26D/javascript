@@ -136,8 +136,6 @@ export const getVehicle = (id) => {
   return vehicle === undefined ? null : vehicle;
 };
 
-// export const listAllVehicles = () => {
-//   return vehicles;
-// };
-
-export default vehicles;
+export const listAllVehicles = () => {
+  return vehicles;
+};
